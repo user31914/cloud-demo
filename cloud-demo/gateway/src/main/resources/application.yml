@@ -1,0 +1,24 @@
+server:
+  port: 10010 #网关端口
+spring:
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8845,127.0.0.1:8846,127.0.0.1:8847 #nacos地址
+    gateway:
+      routes: #网关路由配置
+        - id: user-service #路由id，自定义，只要唯一即可
+          uri: lb://userservice #路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/user/** #这个是按照路径匹配，只要以/user/开头就符合要求
+#          filters:  #对该路由生效
+#            - AddRequestHeader=Truth,ithh is good!
+        - id: order-service #路由id，自定义，只要唯一即可
+          uri: lb://orderservice #路由的目标地址 lb就是负载均衡，后面跟服务名称
+          predicates:
+            - Path=/order/** #这个是按照路径匹配，只要以/order/开头就符合要求
+            - Before=2026-01-29T15:14:17.433+08:00[Asia/Shanghai] #时间在这个之前就可以访问
+      default-filters:
+        - AddRequestHeader=Truth,ithh is good!  #全局路由生效
+  application:
+    name: gateway #服务名称
+
